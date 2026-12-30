@@ -35,11 +35,21 @@ npm install
 npm run dev
 ```
 
-## Build statis (GitHub Pages)
+## Build statis & deploy ke GitHub Pages
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/niskala-senandika npm run build
-# hasil ada di folder out/
+# hasil statis ada di folder out/
 ```
 
-GitHub Actions di `.github/workflows/deploy.yml` otomatis membangun dan menerbitkan ke GitHub Pages saat push ke `main`.
+Situs ini dipublikasikan dari branch `gh-pages` (isi folder `out/` + file `.nojekyll`) melalui **Settings → Pages → Deploy from a branch: gh-pages / (root)**.
+
+Untuk memperbarui situs setelah mengubah kode di `main`:
+
+```bash
+git add -A && git commit -m "Update portfolio" && git push
+NEXT_PUBLIC_BASE_PATH=/niskala-senandika npm run build
+# salin isi out/ ke worktree gh-pages, tambahkan .nojekyll, lalu commit & push ke gh-pages
+```
+
+**Live:** https://derunimooo0.github.io/niskala-senandika/
